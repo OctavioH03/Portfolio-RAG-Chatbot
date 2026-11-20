@@ -7,6 +7,7 @@ export const HomePage = () => {
            {/*Navbar - always visible as you scroll down*/}\
            <Navbar />
            {/*Hero Section - first section visible when page loads*/}
+           <Hero />
            {/*About Section - second section visible when you scroll down*/}
            {/*Projects Section - third section visible when you scroll down*/}
            {/*Contact Section - fourth section visible when you scroll down*/}
