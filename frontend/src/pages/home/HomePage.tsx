@@ -9,6 +9,7 @@ export const HomePage = () => {
            {/*Hero Section - first section visible when page loads*/}
            <Hero />
            {/*About Section - second section visible when you scroll down*/}
+           <Experience />
            {/*Projects Section - third section visible when you scroll down*/}
            {/*Contact Section - fourth section visible when you scroll down*/}
            {/*Footer - always visible at the bottom of the page*/}
