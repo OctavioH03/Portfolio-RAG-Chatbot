@@ -1,4 +1,5 @@
-import type { ProjectItem, ProjectStatus, LinkKind } from "../types";
+import type { ProjectItem, ProjectStatus } from "../types";
+import { RiArrowRightWideLine } from "react-icons/ri";
 
 const STATUS_LABEL = {
     shipped: "Shipped",
@@ -28,7 +29,7 @@ function formatDate(start: string, end?: string, status?: ProjectStatus): string
 }
 
 export function ProjectCard({ project, onOpen }: Props) {
-    const { id, title, summary, status, stack, cover, links, featured, date_start, date_end } = project
+    const { id, title, summary, status, stack, cover, links, date_start, date_end, featured } = project
     const extra = stack.length - MAX_STACK;
 
     // console.log(project)
@@ -45,47 +46,87 @@ export function ProjectCard({ project, onOpen }: Props) {
     const date = formatDate(date_start, date_end, status);
 
     return (
-        <article className="relative flex flex-col sm:flex-row gap-4 overflow-hidden bg-background-secondary border-solid border-2 rounded-2xl p-4">
+        <article
+            onClick={() => onOpen(id)}
+            // className="relative flex flex-col sm:flex-row group gap-4 bg-background-secondary rounded-2xl px-4 py-2 hover:scale-102"
+            className={`group relative flex flex-col gap-4 bg-background-secondary rounded-2xl p-4 sm:p-6 transition-all duration-200 hover:scale-102 hover:cursor-pointer ${featured
+                ? "lg:flex-row lg:items-stretch"
+                : ""
+                }`}
+        >
             {cover && <img
                 src={cover}
-                alt=""
+                alt={`${title} preview`}
                 loading="lazy"
-                className="aspect-[3/2] h-2/3 sm:w-2/5 sm:h-full object-cover inset-0 rounded-lg"
+                // className="aspect-[3/2] h-2/3 sm:w-3/5 sm:h-100 object-cover inset-0 rounded-lg"
+                className={`aspect-[16/10] w-full object-cover rounded-2xl z-0 ${featured
+                    ? "lg:w-2/5 lg:h-auto"
+                    : "h-48 sm:h-52 md:h-56 lg:h-60"
+                    }`}
             />}
-            <div className="relative flex flex-col justify-between font-body text-text-primary">
-                <div className="flex flex-row justify-between items-start">
-                    <button
-                        className="cursor-pointer after:absolute after:inset-0"
-                        onClick={() => console.log(id)}
+            <div className="relative flex flex-col justify-between font-body text-text-primary gap-4">
+                <div className="flex flex-row xs:flex-col justify-between items-start">
+                    {/* <button
+                        className="cursor-pointer after:absolute after:inset-0 z-5"
+                        onClick={() => onOpen(id)}
+                    > */}
+                    {/* <h3 className="text-left font-semibold text-3xl sm:text-4xl lg:text-5xl">{title}</h3> */}
+                    <h3 className={`text-start font-display font-semibold leading-tight ${featured
+                        ? "text-3xl sm:text-4xl lg:text-5xl"
+                        : "text-2xl sm:text-3xl"
+                        }`}
                     >
-                        <h3 className="text-left font-semibold text-3xl sm:text-4xl">{title}</h3>
-                        <p className="text-left text-text-secondary text-[0.65rem] sm:text-xs">{date}</p>
-                    </button>
+                        {title}
+                        <p className="font-body text-text-secondary text-[0.65rem] sm:text-xs">
+                            {date}
+                        </p>
+                    </h3>
 
-                    {github_url && <a
-                        href={github_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pt-4 z-10"
-                    >
-                        <img
-                            src={GITHUB_LOGO}
-                            alt=""
-                            loading="lazy"
-                            className="h-4"
-                        />
-                    </a>}                
+                    {/* </button> */}
+
+                    {github_url && (
+                        <a
+                            href={github_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View ${title} source code on GitHub`}
+                            className="relative z-10 shrink-0 inline-flex items-center gap-2 rounded-full border border-accent-secondary/50 bg-background px-3 py-1.5 text-xs sm:text-sm font-semibold text-text-primary transition hover:border-accent-secondary hover:bg-accent-secondary/15"
+                        >
+                            <img
+                                src={GITHUB_LOGO}
+                                alt="Code Repository"
+                                aria-hidden="true"
+                                loading="lazy"
+                                className="h-4 w-auto object-contain"
+                            />
+                        </a>
+                    )}
                 </div>
 
 
-                <p className="text-center text-text-primary text-xs sm:text-sm p-4">{summary}</p>
-                <ul className="flex flex-wrap whitespace-nowrap gap-2">
+                {/* <p className="text-center text-text-primary text-xs sm:text-sm md:text-md lg:text-lg p-4"> */}
+                <p className={`text-center py-6 ${featured
+                    ? "text-sm sm:text-base lg:text-lg text-left"
+                    : "text-xs sm:text-sm text-center px-2"
+                    }`}
+                >
+                    {summary}
+                </p>
+                <ul className="flex flex-wrap whitespace-nowrap justify-center gap-2 text-center text-xs sm:text-sm lg:text-md ">
                     {stack.slice(0, MAX_STACK).map((t) => (
-                        <li key={t} className="rounded-full border-1 bg-background text-center text-xs sm:text-sm px-3 py-0.5">
+                        <li key={t} className="rounded-full border-1 font-semibold bg-background px-3 py-0.5">
                             {t}
                         </li>
                     ))}
+                    {extra > 0 && (
+                        <li className="rounded-full border border-dashed border-text-secondary/35 bg-background/50 px-2.5 py-0.5 text-text-secondary">
+                            +{extra}
+                        </li>
+                    )}
                 </ul>
+                <p className="flex items-center justify-end text-md md:text-lg text-text-secondary gap-1 group-hover:text-text-primary transition-transform">
+                    More details<RiArrowRightWideLine className="" />
+                </p>
             </div>
         </article>
     );

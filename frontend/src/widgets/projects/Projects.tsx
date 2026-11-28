@@ -2,21 +2,37 @@
 import { useState } from "react";
 import { ProjectCard } from "./components/ProjectCard";
 import { PROJECTS } from "./loadProject";
+import { ProjectsDetailed } from "./components/ProjectDetailed";
 
 export function Projects() {
     const [openId, setOpenId] = useState<string | null>(null); // detailed view uses this
 
+    const selectedProject = PROJECTS.find((p) => p.id === openId) ?? null;
+    const handleOpen = (id:string) => {
+        setOpenId(id);
+        document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const handleClose = () => {
+        setOpenId(null)
+    }
+
     return (
-        <section id="projects" className="min-h-screen pt-20">
-            <div className="flex flex-col items-center gap-20">
-                <h2 className="font-display font-bold text-text-primary text-6xl md:text-7xl">Projects</h2>
-                <div className="grid grid-col-2 p-10">
+        <section id="projects" className="min-h-screen">
+            <div className="flex flex-col items-center gap-10 xl:px-30 lg:px-20 md:px-10">
+                <h2 className="font-display font-bold text-text-primary text-6xl md:text-8xl">Projects</h2>
+                <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 p-12">
                     {PROJECTS.map((p) => (
-                        <ProjectCard key={p.id} project={p} onOpen={setOpenId} />
+                        <div
+                            key={p.id}
+                            className={p.featured ? "col-span-3" : ""}
+                        >
+                            <ProjectCard project={p} onOpen={handleOpen} />
+                        </div>
                     ))}
                 </div>
-            </div>
 
+            </div>
+            <ProjectsDetailed project={selectedProject} onClose={handleClose}/>
         </section>
     )
 }

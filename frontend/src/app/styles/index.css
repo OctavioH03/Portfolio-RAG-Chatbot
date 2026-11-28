@@ -1,21 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300..700&display=swap');
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
   /* Colors */
-  --color-bg: #071A35;
-  --color-bg-secondary: #18385F;
-  --color-bg-tertiary: #445D7A;
+  /* --color-bg: #071A35; */
+  --color-bg: #000000;
+  /* --color-bg-secondary: #18385F; */
+  --color-bg-secondary: #1B1B2A;
+  /* --color-bg-tertiary: #445D7A; */
+  --color-bg-tertiary: #4A4E69;
 
-  --color-text-primary: #FFF9EF;
-  --color-text-secondary: #E8D6B6;
-  --color-text-muted: #445D7A;
+  /* --color-text-primary: #FFF9EF; */
+  --color-text-primary: #F0E5D8;
+  /* --color-text-secondary: #E8D6B6; */
+  --color-text-secondary: #9A8C98;
+  /* --color-text-muted: #445D7A; */
+  --color-text-muted: #4A4E69;
+  
 
-  --color-accent: #E8D6B6;
-  --color-accent-dark: #857B67;
-  --color-accent-secondary: #97A2B0;
-  --color-accent-secondary-dark: #4D5D70;
+  /* --color-accent: #E8D6B6; */
+  --color-accent: #F0E5D8;
+  /* --color-accent-secondary: #97A2B0; */
+  --color-accent-secondary: #9A8C98;
 
   --color-border-primary: rgba(7, 26, 53, 0.12);
   --color-border-secondary: rgba(232, 214, 182, 0.12);
@@ -47,3 +55,89 @@
   --font-body: "Space Grotesk", sans-serif;
 }
 
+/* Project title */
+.prose h1 {
+  @apply border-b border-current
+}
+
+/* Accordion container */
+.prose details {
+  @apply border-b border-current;
+}
+
+/* Accordion heading */
+.prose details summary {
+  @apply flex cursor-pointer items-center justify-between
+         py-5 text-2xl font-display font-bold text-text-primary;
+  list-style: none;
+}
+
+/* Nested accordion container */
+.prose details details {
+  @apply border-b border-current/20;
+}
+
+/* Nested accordion heading */
+.prose details details > summary {
+  @apply flex cursor-pointer items-center justify-between
+         py-5 text-xl font-bold;
+  list-style: none;
+}
+
+/* Hide default browser arrow */
+.prose details summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details summary::marker {
+  content: "";
+}
+
+/* Custom plus/minus indicator */
+.prose details summary::after {
+  content: "+";
+  @apply text-xl font-semibold text-white;
+}
+
+.prose details[open] > summary::after {
+  content: "-";
+}
+
+/* Expanded content */
+.prose p {
+  @apply mx-2 font-body text-sm md:text-base text-text-secondary;
+}
+
+/* Avoid unnecessary spacing at the bottom */
+.prose details > p:last-child {
+  @apply mb-5;
+}
+
+.prose strong {
+  @apply text-text-primary
+}
+
+/* Code snippets */
+.prose code {
+  @apply px-1.5 py-0.5 text-text-primary bg-background rounded-2xl
+}
+.prose code::before{
+  content: none;
+}
+.prose code::after {
+  content: none;
+}
+
+/* Lists */
+.prose details > ul {
+  @apply mx-4 mb-5 mt-2 space-y-4;
+}
+
+.prose ul > li {
+  @apply text-base text-text-secondary
+}
+
+.prose ul > li::marker {
+  content: "∞";
+  @apply absolute left-0 top-0 font-semibold text-text-primary;
+}

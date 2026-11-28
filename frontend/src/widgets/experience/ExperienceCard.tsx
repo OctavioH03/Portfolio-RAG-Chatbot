@@ -8,11 +8,11 @@ export const ExperienceCard = ({ experience }: { experience: ExperienceItem }) =
                 <p className="font-body font-semibold text-xl text-text-primary">{experience.role}</p>
                 <p className="font-body text-l text-text-secondary">{experience.period}</p>
             </div>
-            <div className="flex flex-col gap-4">
+            <ul className="flex flex-col gap-4">
                 {experience.highlights.map((highlight) => (
-                    <p key={highlight} className="font-body font text-l text-text-primary">{highlight}</p>
+                    <li key={highlight} className="font-body font text-l text-text-primary">{highlight}</li>
                 ))}
-            </div>
+            </ul>
         </div>
     )
 }

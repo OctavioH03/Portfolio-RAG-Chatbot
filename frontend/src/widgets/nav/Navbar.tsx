@@ -10,7 +10,7 @@ const NAV_LINKS = [
 
 export const Navbar = () => {
     return (
-        <nav className= "fixed top-0 left-0 right-0 z-50 bg-background-secondary border-b border-border-primary py-2">
+        <nav className= "fixed top-0 left-0 right-0 z-50 bg-background-secondary border-b">
             <div className= "flex items-center justify-between">
                 <div className= "items-center">
                     {/* TODO: Add logo here as a link to the home page */}

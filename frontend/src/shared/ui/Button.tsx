@@ -44,12 +44,12 @@ const buttonVariants = tv({
         {
             variantStyle: "solid",
             color: "primary",
-            class: "bg-accent text-background hover:bg-accent-dark focus-visible:outline-accent",
+            class: "bg-accent text-background hover:bg-accent/80 focus-visible:outline-accent",
         },
         {
             variantStyle: "solid",
             color: "secondary",
-            class: "bg-accent-secondary text-background hover:bg-accent-secondary-dark focus-visible:outline-accent-secondary"
+            class: "bg-accent-secondary text-background hover:bg-accent-secondary/80 focus-visible:outline-accent-secondary"
         },
         // outline buttons
         {
