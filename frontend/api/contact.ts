@@ -1,10 +1,10 @@
 // POST /api/contact
-import { contactSchema } from "./_lib/contactSchema";
+import { contactSchema } from "./_lib/contactSchema.js";
 import {
     sendContactEmail,
     // sendConfirmationEmail
-} from "./_lib/contactEmail";
-import z from "zod";
+} from "./_lib/contactEmail.js";
+import { z } from "zod";
 
 export async function POST(request: Request) {
     let body: unknown

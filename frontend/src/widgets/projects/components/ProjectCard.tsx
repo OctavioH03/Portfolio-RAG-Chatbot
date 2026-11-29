@@ -1,11 +1,11 @@
 import type { ProjectItem, ProjectStatus } from "../types";
 import { RiArrowRightWideLine } from "react-icons/ri";
 
-const STATUS_LABEL = {
-    shipped: "Shipped",
-    "in-progress": "In progress",
-    archived: "Archived"
-} as const;
+// const STATUS_LABEL = {
+//     shipped: "Shipped",
+//     "in-progress": "In progress",
+//     archived: "Archived"
+// } as const;
 const MAX_STACK = 5 // How much of the tech stack shows up on card
 const GITHUB_LOGO = "GitHub_Lockup_White.png"
 
@@ -87,10 +87,11 @@ export function ProjectCard({ project, onOpen }: Props) {
                     {github_url && (
                         <a
                             href={github_url}
+                            onClick={(e) => e.stopPropagation()}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`View ${title} source code on GitHub`}
-                            className="relative z-10 shrink-0 inline-flex items-center gap-2 rounded-full border border-accent-secondary/50 bg-background px-3 py-1.5 text-xs sm:text-sm font-semibold text-text-primary transition hover:border-accent-secondary hover:bg-accent-secondary/15"
+                            className="relative z-10 sm:shrink-0 inline-flex items-center gap-2 rounded-full border border-accent-secondary/50 bg-background px-3 py-1.5 text-xs sm:text-sm font-semibold text-text-primary transition hover:border-accent-secondary hover:bg-accent-secondary/15"
                         >
                             <img
                                 src={GITHUB_LOGO}

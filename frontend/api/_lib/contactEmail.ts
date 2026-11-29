@@ -2,7 +2,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 import { Resend } from 'resend';
-import type { ContactFormData } from './contactSchema';
+import type { ContactFormData } from './contactSchema.js';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const contactFrom = process.env.CONTACT_FROM as string;

@@ -1,8 +1,6 @@
 import { RiCloseLargeFill } from "react-icons/ri";
 import type { ProjectItem } from "../types";
 import { useEffect, useRef } from "react";
-import Markdown from "react-markdown";
-import rehypeRaw from "rehype-raw";
 import { ProjectMarkdown } from "./ProjectMarkdown";
 
 interface Props {
@@ -33,7 +31,7 @@ export function ProjectsDetailed({ project, onClose }: Props) {
                     onClose();
                 }
             }}
-            className="m-auto w-full max-w-2xl rounded-2xl bg-background-secondary p-6 backdrop:bg-black/70"
+            className="overscroll-contain m-auto w-full max-w-2xl rounded-2xl bg-background-secondary p-6 backdrop:bg-black/70"
         >
             {project && (
                 <div className="flex flex-col gap-4">

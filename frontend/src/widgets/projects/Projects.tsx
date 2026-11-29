@@ -8,23 +8,28 @@ export function Projects() {
     const [openId, setOpenId] = useState<string | null>(null); // detailed view uses this
 
     const selectedProject = PROJECTS.find((p) => p.id === openId) ?? null;
-    const handleOpen = (id:string) => {
+    const handleOpen = (id: string) => {
         setOpenId(id);
-        document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     const handleClose = () => {
         setOpenId(null)
     }
 
     return (
-        <section id="projects" className="min-h-screen">
+        <section
+            id="projects"
+            // className="min-h-screen"
+            className="scroll-mt-20"
+        >
             <div className="flex flex-col items-center gap-10 xl:px-30 lg:px-20 md:px-10">
-                <h2 className="font-display font-bold text-text-primary text-6xl md:text-8xl">Projects</h2>
+                <h2 className="font-display font-bold text-text-primary text-6xl md:text-8xl">
+                    Projects
+                </h2>
                 <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 p-12">
                     {PROJECTS.map((p) => (
                         <div
                             key={p.id}
-                            className={p.featured ? "col-span-3" : ""}
+                            className={p.featured ? "col-span-full" : ""}
                         >
                             <ProjectCard project={p} onOpen={handleOpen} />
                         </div>
@@ -32,7 +37,7 @@ export function Projects() {
                 </div>
 
             </div>
-            <ProjectsDetailed project={selectedProject} onClose={handleClose}/>
+            <ProjectsDetailed project={selectedProject} onClose={handleClose} />
         </section>
     )
 }

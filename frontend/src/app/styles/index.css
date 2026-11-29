@@ -80,7 +80,7 @@
 /* Nested accordion heading */
 .prose details details > summary {
   @apply flex cursor-pointer items-center justify-between
-         py-5 text-xl font-bold;
+         py-5 text-lg font-bold;
   list-style: none;
 }
 

@@ -7,7 +7,7 @@ import { Contact } from "../../widgets/contact/Contact";
 
 const SectionDivider = () => (
     <div className="mx-auto w-full max-w-6xl px-6 sm:px-10">
-        <hr className="border-0 border-t border-text-secondary/20" />
+        <hr className="border-2 border-t border-text-secondary/20" />
     </div>
 );
 
