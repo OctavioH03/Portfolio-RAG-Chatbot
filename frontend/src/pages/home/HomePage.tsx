@@ -3,6 +3,7 @@ import { Navbar } from "../../widgets/nav/Navbar";
 import { Hero } from "../../widgets/hero/Hero";
 import { Experience } from "../../widgets/experience/Experience"
 import { Projects } from "../../widgets/projects/Projects"
+import { Contact } from "../../widgets/contact/Contact";
 
 const SectionDivider = () => (
     <div className="mx-auto w-full max-w-6xl px-6 sm:px-10">
@@ -12,7 +13,7 @@ const SectionDivider = () => (
 
 export const HomePage = () => {
     return (
-        <main className="flex flex-col min-h-screen bg-background gap-20">
+        <main className="flex flex-col bg-background gap-20">
             <Navbar />
 
             <Hero />
@@ -23,8 +24,8 @@ export const HomePage = () => {
 
             <Projects />
             <SectionDivider/>
-            {/*Contact Section - fourth section visible when you scroll down*/}
-            {/*Footer - always visible at the bottom of the page*/}
+
+            <Contact/>
         </main>
     )
 };
