@@ -7,7 +7,7 @@ export function Contact() {
     return (
         <section
             id="contact"
-            className="min-h-screen flex flex-col items-center justify-center gap-10"
+            className="flex flex-col items-center justify-center gap-10"
         >
             <h2 className="flex flex-col gap-5 font-display font-bold text-6xl text-text-primary md:text-8xl">
                 Contact

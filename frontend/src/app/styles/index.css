@@ -55,6 +55,13 @@
   --font-body: "Space Grotesk", sans-serif;
 }
 
+@layer base {
+  html,
+  body {
+    background-color: #000000 
+  }
+}
+
 /* Project title */
 .prose h1 {
   @apply border-b border-current

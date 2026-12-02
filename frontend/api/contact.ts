@@ -5,6 +5,7 @@ import {
     // sendConfirmationEmail
 } from "./_lib/contactEmail.js";
 import { z } from "zod";
+import { isRateLimited } from "./_lib/contactSecurity.js";
 
 export async function POST(request: Request) {
     let body: unknown
@@ -27,6 +28,10 @@ export async function POST(request: Request) {
     // Honeypot: real users leave this empty.
     if (parsed.data.website) {
         return Response.json({ ok: true })
+    }
+    // Limit people from spamming
+    if (await isRateLimited(request)) {
+        return Response.json({ error: "Too many contact requests" }, { status: 429 })
     }
 
     const contact = await sendContactEmail(parsed.data)

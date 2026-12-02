@@ -71,7 +71,7 @@ const buttonVariants = tv({
         {
             variantStyle: "ghost",
             color: "secondary",
-            class: "text-accent-secondary hover:bg-accent-secondary/10 focus-visible:outline-accent-secondary",
+            class: "text-accent-secondary hover:bg-accent-secondary/20 focus-visible:outline-accent-secondary",
         },
     ],
     defaultVariants: {
