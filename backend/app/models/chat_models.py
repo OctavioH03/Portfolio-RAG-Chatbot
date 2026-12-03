@@ -1,5 +1,5 @@
 from app.models.retrieval_models import RetrievalChunk
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Literal
 
 class ChatMessage(BaseModel):
@@ -11,6 +11,12 @@ class ChatRequest(BaseModel):
     history: list[ChatMessage]
 
 class ChatResponse(BaseModel):
-    request: ChatRequest
+    # request: ChatRequest
     response: str
     sources: list[RetrievalChunk]
+
+
+class ChatStreamEvent(BaseModel):
+    type: Literal["delta", "done", "error"]
+    content: str = ""
+    sources: list[list[str]] = Field(default_factory=list)

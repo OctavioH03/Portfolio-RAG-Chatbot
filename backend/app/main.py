@@ -1,4 +1,5 @@
 from fastapi import FastAPI, status
+from scalar_fastapi import add_scalar_reference
 from app.api.routes.chat import router as chat_router
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -9,13 +10,14 @@ app = FastAPI(
     description="Eight is Octavio's AI assistant on his portfolio website which answers users questions about Octavio's background, projects, and experience.",
     version="1.0.0",
 )
+add_scalar_reference(app)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=["*"],    # TODO: Change to the Frontend Domain
+    allow_credentials=False,    # Change to True if need cookies or auth credentials
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 app.include_router(chat_router, prefix=f"{PREFIX}/chat")
