@@ -16,11 +16,12 @@ class Settings(BaseSettings):
 
     # Optional settings
     LOG_LEVEL: int = INFO
-    CHAT_MODEL: str = "gpt-4o"
-    EMBEDDING_MODEL: str = "text-embedding-3-small"
+    CHAT_MODEL: str
+    EMBEDDING_MODEL: str
+    REWRITE_MODEL: str
     RERANKING_MODEL: str = "rerank-v4.0-fast"
     DOCUMENTS_PATH: str = "documents"
-    RETRIEVAL_TOP_K: int = 15
+    RETRIEVAL_TOP_K: int = 10
     RERANKING_TOP_K: int = 5
     MIN_VECTOR_SIMILARITY_SCORE: float = 0.20
     MIN_RERANKING_SCORE: float = 0.45

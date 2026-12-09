@@ -18,17 +18,17 @@ class ChatService:
         self.refusal = self._prompt_service.get_refusal_prompt()
 
     async def chat(self, request: ChatRequest) -> ChatResponse:
-        retrieval_result = self._retrieval_service.retrieve(request.query)
+        retrieval_result = self._retrieval_service.retrieve(request)
 
         # Refusal handling
-        if not retrieval_result.chunks:
+        if not retrieval_result.chunks and retrieval_result.needs_retrieval:
             return ChatResponse(
                 # request=request,
                 response=self.refusal,
                 sources=[]
             )
 
-        user_input = self._prompt_service.build_user_input(request.query, retrieval_result.chunks)
+        user_input = self._prompt_service.build_input(request, retrieval_result.chunks)
 
         response_text = await self._llm_service.generate(self.instructions, user_input)
         response = ChatResponse(
@@ -39,17 +39,17 @@ class ChatService:
         return response
 
     async def chat_stream(self, request: ChatRequest) -> AsyncIterator:
-        retrieval_result = self._retrieval_service.retrieve(request.query)
+        retrieval_result = self._retrieval_service.retrieve(request)
         
         # Return response as Server-Sent Events (SSE)
         # async def event_generator() -> AsyncIterator[str]:
-        if not retrieval_result.chunks:
+        if not retrieval_result.chunks and retrieval_result.needs_retrieval:
             refusal = self.refusal
             yield ChatStreamEvent(type='delta', content=refusal)
             yield ChatStreamEvent(type='done', sources=[] )
             return
 
-        user_input = self._prompt_service.build_user_input(request.query, retrieval_result.chunks)
+        user_input = self._prompt_service.build_input(request, retrieval_result.chunks)
 
         async for delta in self._llm_service.generate_stream(self.instructions, user_input):
             yield ChatStreamEvent(type='delta', content=delta)
