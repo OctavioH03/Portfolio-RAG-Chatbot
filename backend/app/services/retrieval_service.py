@@ -1,22 +1,35 @@
 from app.services.embedding_service import EmbeddingService
 from app.db.repositories.chunk_repository import ChunkRepository
 from app.core.logging import get_logger
-from app.models.retrieval_models import RetrievalResult
-import re
+from app.models.retrieval_models import RetrievalQuery, RetrievalResult
 from app.core.config import Settings
 from app.services.rerank_service import RerankService
+from app.models.chat_models import ChatMessage, ChatRequest
+from app.services.prompt_service import PromptService
+from openai import OpenAI
+
 
 class RetrievalService:
     def __init__(self):
         self._embedding_service = EmbeddingService()
         self._rerank_service = RerankService()
         self._chunks_repository = ChunkRepository()
+        self.rewriter = OpenAI(api_key=Settings().OPENAI_API_KEY)
+        self._rewrite_prompt = PromptService().get_rewrite_prompt()
         self._logger = get_logger(__name__)
 
-    def retrieve(self, query: str) -> RetrievalResult:
+    def retrieve(self, request: ChatRequest) -> RetrievalResult:
         # Rewrite the query to improve the retrieval results
-        query = self._rewrite_query(query)
+        query: RetrievalQuery = self._rewrite_query(request.query, request.history)
         self._logger.info(f"Rewritten query: {query}")
+
+        if not query.needs_retreival:
+            return RetrievalResult(
+                query=query.standalone_query,
+                needs_retrieval=False,
+                chunks=[],
+                match_count=0
+            )
 
         query_embedding = self._embedding_service.embed_text(query)
 
@@ -49,7 +62,7 @@ class RetrievalService:
             match_count=len(chunks)
         )
     
-    def _rewrite_query(self, query: str) -> str:
+    def _rewrite_query(self, query: str, history: list[ChatMessage]) -> RetrievalQuery:
         """Rewrite the query to improve the retrieval results
 
         Args:
@@ -57,11 +70,47 @@ class RetrievalService:
         Returns:
             str: The rewritten query
         """
-        rewritten_query = query.strip()
-        rewritten_query = re.sub(r"\b(you|yourself)\b", "Octavio", rewritten_query, flags=re.IGNORECASE)
-        rewritten_query = re.sub(r"\b(your|his)\b", "Octavio's", rewritten_query, flags=re.IGNORECASE)
-        # TODO: Implement context rewriting logic here
-        return rewritten_query
+        query = query.strip()
+        
+        # rewritten_query = re.sub(r"\b(you|yourself)\b", "Octavio", rewritten_query, flags=re.IGNORECASE)
+        # rewritten_query = re.sub(r"\b(your|his)\b", "Octavio's", rewritten_query, flags=re.IGNORECASE)
+
+        # no history -> no need for context rewrite
+        if not history:
+            return query
+        
+        # context rewrite for better retrieval results
+        HISTORY_TURNS = 4
+        try:
+            result = self._call_rewriter(query, history[-HISTORY_TURNS:])
+        except Exception:
+            self._logger.warning("query rewrite failed, using fallback", exc_info=True)
+            return query
+
+        if not result.standalone_query or len(result.standalone_query) > len(query) * 4 + 100:
+            return query
+        
+        self._logger.info("rewrite: %r -> %r", query, result.standalone_query)
+        return result
+
+    def _call_rewriter(self, query: str, recent: list[ChatMessage]) -> RetrievalQuery:
+        MAX_CHARS_PER_TURN = 300
+        transcript = "\n".join(
+            f"{m.role}: {m.content[:MAX_CHARS_PER_TURN]}" for m in recent
+        )
+
+        completion = self.rewriter.chat.completions.parse(
+            model=Settings().REWRITE_MODEL,
+            temperature=0,
+            max_tokens=100,
+            timeout=5.0,
+            messages=[
+                {"role": "system", "content": self._rewrite_prompt},
+                {"role": "user", "content": f"Conversation:\n{transcript}\n\nNew question: {query}"},
+            ],
+            response_format=RetrievalQuery
+        )
+        return completion.choices[0].message.parsed
 
 # Test the retrieval service
 if __name__ == "__main__":

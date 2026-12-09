@@ -30,7 +30,7 @@ class LLMService:
                 model=self._chat_model,
                 instructions=instructions,
                 input=input,
-                temperature=0.3,
+                # temperature=Settings().TEMPERATURE,
                 stream=True
             )
 

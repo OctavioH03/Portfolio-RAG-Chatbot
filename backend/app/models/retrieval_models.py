@@ -35,7 +35,12 @@ class RetrievalChunk(BaseModel):
             metadata=self.metadata
         )
 
+class RetrievalQuery(BaseModel):
+    needs_retreival: bool
+    standalone_query: str
+
 class RetrievalResult(BaseModel):
     query: str
+    needs_retrieval: bool = True
     chunks: list[RetrievalChunk]
     match_count: int

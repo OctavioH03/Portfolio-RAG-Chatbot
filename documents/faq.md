@@ -8,9 +8,9 @@ summary: Short factual answers to common recruiter questions about Octavio's bac
 source_path: faq.md
 ---
 
-# Frequently Asked Questions
+# FAQs
 
-## Why are you looking for a new role?
+## Why a new role?
 
 Octavio graduated from CSU Sacramento in December 2025 and is actively pursuing full-time software engineering roles. He is looking for a team where he can grow alongside experienced engineers in a culture that encourages learning. He enjoys backend and full-stack work and is drawn to teams where there is room to take on new challenges and work with emerging technologies.
 
