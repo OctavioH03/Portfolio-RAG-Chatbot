@@ -1,7 +1,10 @@
+from app.core.logging import setup_logging
 from fastapi import FastAPI, status
 from scalar_fastapi import add_scalar_reference
 from app.api.routes.chat import router as chat_router
 from fastapi.middleware.cors import CORSMiddleware
+
+setup_logging()
 
 PREFIX = "/api"
 

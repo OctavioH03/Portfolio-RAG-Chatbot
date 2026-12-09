@@ -23,7 +23,7 @@ class RetrievalService:
         query: RetrievalQuery = self._rewrite_query(request.query, request.history)
         self._logger.info(f"Rewritten query: {query}")
 
-        if not query.needs_retreival:
+        if not query.needs_retrieval:
             return RetrievalResult(
                 query=query.standalone_query,
                 needs_retrieval=False,
@@ -31,7 +31,7 @@ class RetrievalService:
                 match_count=0
             )
 
-        query_embedding = self._embedding_service.embed_text(query)
+        query_embedding = self._embedding_service.embed_text(query.standalone_query)
 
         # Retrieve the chunks from the database
         chunks = self._chunks_repository.get_chunks_by_query(query_embedding, Settings().RETRIEVAL_TOP_K)
@@ -41,15 +41,15 @@ class RetrievalService:
             chunks[0].score if chunks else 0
         )
         if not chunks:
-            self._logger.warning("No chunks found for query: %s", query)
+            self._logger.warning("No chunks found for query: %s", query.standalone_query)
             return RetrievalResult(
-                query=query,
+                query=query.standalone_query,
                 chunks=[],
                 match_count=0
             )
 
         # Rerank the chunks to improve the retrieval results
-        reranked_chunks = self._rerank_service.rerank(query, chunks)
+        reranked_chunks = self._rerank_service.rerank(query.standalone_query, chunks)
         self._logger.info(
             "Reranked %s chunks for query (top similarity: %s)",
             len(reranked_chunks),
@@ -57,7 +57,7 @@ class RetrievalService:
         )
         
         return RetrievalResult(
-            query=query,
+            query=query.standalone_query,
             chunks=reranked_chunks,
             match_count=len(chunks)
         )
@@ -68,16 +68,20 @@ class RetrievalService:
         Args:
             query(str): The query to rewrite
         Returns:
-            str: The rewritten query
+            RetrievalQuery: The rewritten query and retrieval decision
         """
         query = query.strip()
+        fallback = RetrievalQuery(
+            needs_retrieval=True,
+            standalone_query=query
+        )
         
         # rewritten_query = re.sub(r"\b(you|yourself)\b", "Octavio", rewritten_query, flags=re.IGNORECASE)
         # rewritten_query = re.sub(r"\b(your|his)\b", "Octavio's", rewritten_query, flags=re.IGNORECASE)
 
         # no history -> no need for context rewrite
         if not history:
-            return query
+            return fallback
         
         # context rewrite for better retrieval results
         HISTORY_TURNS = 4
@@ -85,10 +89,10 @@ class RetrievalService:
             result = self._call_rewriter(query, history[-HISTORY_TURNS:])
         except Exception:
             self._logger.warning("query rewrite failed, using fallback", exc_info=True)
-            return query
+            return fallback
 
         if not result.standalone_query or len(result.standalone_query) > len(query) * 4 + 100:
-            return query
+            return fallback
         
         self._logger.info("rewrite: %r -> %r", query, result.standalone_query)
         return result
@@ -110,12 +114,18 @@ class RetrievalService:
             ],
             response_format=RetrievalQuery
         )
-        return completion.choices[0].message.parsed
+        parsed = completion.choices[0].message.parsed
+        if not parsed:
+            return RetrievalQuery(
+                needs_retrieval=True,
+                standalone_query=""
+            )
+        return parsed 
 
 # Test the retrieval service
 if __name__ == "__main__":
     retrieval_service = RetrievalService()
-    result = retrieval_service.retrieve("What experience do you have with full-stack development?")
+    result = retrieval_service.retrieve(ChatRequest("What experience do you have with full-stack development?", []))
     print(f"Query: {result.query}")
     print("-"*100)
     for chunk in result.chunks:

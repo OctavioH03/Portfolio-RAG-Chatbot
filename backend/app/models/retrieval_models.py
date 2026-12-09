@@ -36,7 +36,7 @@ class RetrievalChunk(BaseModel):
         )
 
 class RetrievalQuery(BaseModel):
-    needs_retreival: bool
+    needs_retrieval: bool
     standalone_query: str
 
 class RetrievalResult(BaseModel):
