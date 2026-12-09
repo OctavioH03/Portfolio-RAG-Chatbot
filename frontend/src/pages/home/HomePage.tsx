@@ -4,6 +4,7 @@ import { Hero } from "../../widgets/hero/Hero";
 import { Experience } from "../../widgets/experience/Experience"
 import { Projects } from "../../widgets/projects/Projects"
 import { Contact } from "../../widgets/contact/Contact";
+import { Chat } from "../../widgets/chat/Chat";
 
 const SectionDivider = () => (
     <div className="mx-auto w-full max-w-6xl px-6 sm:px-10">
@@ -12,20 +13,23 @@ const SectionDivider = () => (
 );
 
 export const HomePage = () => {
+
     return (
-        <main className="flex flex-col bg-background gap-20">
+        <main className="flex flex-col gap-20">
             <Navbar />
 
             <Hero />
             <SectionDivider />
 
             <Experience />
-            <SectionDivider/>
+            <SectionDivider />
 
             <Projects />
-            <SectionDivider/>
+            <SectionDivider />
 
-            <Contact/>
+            <Contact />
+
+            <Chat />
         </main>
     )
 };
