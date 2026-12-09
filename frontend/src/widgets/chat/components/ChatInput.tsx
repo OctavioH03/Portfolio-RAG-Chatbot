@@ -26,7 +26,7 @@ export function ChatInput({ isStreaming, handleSubmit, stopStream }: ChatInputPr
                 }}
                 placeholder="Ask something about me"
                 rows={1}
-                className="flex field-sizing-content max-h-36 sm:max-h-42 flex-1 resize-none overflow-y-auto rounded-xl scrollbar-thin scrollbar-gutter-stable scrollbar-thumb-background-secondary border border-accent-secondary/50 bg-transparent px-3 py-2 text-sm sm:text-base leading-5 outline-none  focus:border-accent-secondary "
+                className="flex field-sizing-content max-h-36 sm:max-h-42 flex-1 resize-none overflow-y-auto rounded-xl scrollbar-thin scrollbar-gutter-stable scrollbar-thumb-background-secondary border border-accent-secondary/50 bg-transparent px-3 py-2 text-base leading-5 outline-none  focus:border-accent-secondary "
             />
             {isStreaming ? (
                 <button
