@@ -148,3 +148,103 @@
   content: "∞";
   @apply absolute left-0 top-0 font-semibold text-text-primary;
 }
+
+/* CHATBOT ASSISTANT */
+.assistant-markdown {
+  @apply min-w-0 break-words;
+}
+
+/* Headings */
+.assistant-markdown h1 {
+  @apply mb-1 text-xl font-bold;
+}
+
+.assistant-markdown h2 {
+  @apply mb-1 text-lg font-semibold;
+}
+
+.assistant-markdown h3 {
+  @apply mb-1 text-base font-semibold;
+}
+
+/* Paragraphs */
+.assistant-markdown p {
+  @apply my-0.5 text-sm leading-7;
+}
+
+.assistant-markdown > :first-child {
+  @apply mt-0;
+}
+
+.assistant-markdown > :last-child {
+  @apply mb-0;
+}
+
+/* Bold and italic */
+.assistant-markdown strong {
+  @apply font-semibold text-text-primary;
+}
+
+.assistant-markdown em {
+  @apply italic;
+}
+
+/* Lists */
+.assistant-markdown ul {
+  @apply my-1 list-disc space-y-1 pl-6;
+}
+
+.assistant-markdown ol {
+  @apply my-1 list-decimal space-y-1 pl-6;
+}
+
+.assistant-markdown li {
+  @apply pl-1 leading-7;
+}
+
+/* Links */
+.assistant-markdown a {
+  @apply text-accent underline underline-offset-4 transition-opacity hover:opacity-75;
+}
+
+/* Inline code */
+.assistant-markdown :not(pre) > code {
+  @apply rounded-md bg-background px-1.5 py-0.5 font-mono text-xs text-accent;
+}
+
+/* Code blocks */
+.assistant-markdown pre {
+  @apply my-2 max-w-full overflow-x-auto rounded-xl border border-accent bg-background p-4 text-xs leading-6;
+}
+
+.assistant-markdown pre code {
+  @apply font-mono;
+}
+
+/* Blockquotes */
+.assistant-markdown blockquote {
+  @apply my-2 border-l-2 border-accent pl-4 italic text-text-primary/80;
+}
+
+/* Tables */
+.assistant-markdown table {
+  @apply my-2 w-full border-collapse text-left text-xs;
+}
+
+.assistant-markdown th {
+  @apply border-b border-accent px-3 py-2 font-semibold;
+}
+
+.assistant-markdown td {
+  @apply border-b border-accent px-3 py-2;
+}
+
+/* Horizontal rules */
+.assistant-markdown hr {
+  @apply my-2 border-accent;
+}
+
+/* Images */
+.assistant-markdown img {
+  @apply my-2 max-w-full rounded-lg;
+}

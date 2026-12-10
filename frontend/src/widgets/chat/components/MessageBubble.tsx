@@ -1,6 +1,10 @@
 // MessageBubble: one message, styled by role.
 // User: right aligned, accent color. Assistant: left aligned, neutral surface.
+import Markdown from "react-markdown";
 import type { ChatMessageUi } from "../types";
+import rehypeSanitize from "rehype-sanitize";
+import remarkGfm from "remark-gfm";
+import rehypeHighlight from "rehype-highlight";
 
 type MessageBubbleProps = {
     message: ChatMessageUi;
@@ -22,17 +26,31 @@ export function MessageBubble({ message, isLive }: MessageBubbleProps) {
     return (
         <div className={`flex flex-col gap-1 ${isUser ? "items-end" : "items-start"}`}>
             <div className={`${base} ${bubbleByRole[message.role]}`}>
-                {message.content}
+                {isUser ? (
+                    message.content
+                ) : (
+                    <div className="prose prose-invert assistant-markdown">
+                        <Markdown
+                            remarkPlugins={[remarkGfm]}
+                            rehypePlugins={[
+                                rehypeSanitize,
+                                rehypeHighlight
+                            ]}
+                        >
+                            {message.content}
+                        </Markdown>
+                    </div>
+                )}
                 {isLive && (
                     <span aria-hidden="true" className="ml-0.5 inline-block animate-pulse">
                         ▍
                     </span>
                 )}
             </div>
-{/* TODO: 
-    - route sources to appropriate components if project, experience, or about-me info
-    - dispaly unique sources only and collapse into larger headers with expanding sections
-*/}
+            {/* TODO: 
+                - route sources to appropriate components if project, experience, or about-me info
+                - dispaly unique sources only and collapse into larger headers with expanding sections
+            */}
             {/* {hasSources && (
                 <ul className="flex max-w-[85%] flex-wrap gap-1">
                     {message.sources!.map((path, i) => (
