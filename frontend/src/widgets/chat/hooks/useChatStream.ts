@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ChatRequest, StreamEvent } from "../../../api/types";
-import { generateChatStream } from "../../../api/chatClient";
+import type { ChatRequest, StreamEvent } from "../../../shared/api/types";
+import { generateChatStream } from "../../../shared/api/chatClient";
 import type { ChatMessageUi } from "../types";
 
 export type ChatState = ReturnType<typeof useChatStream>;

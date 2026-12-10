@@ -51,10 +51,10 @@ Files include: `bio.md`, `resume.md`, `jj_internship.md`, `airise.md`, `contact.
 
 ## 🚧 Status
 
-- [X] Knowledge base documents
-- [ ] RAG pipeline (FastAPI + OpenAI + Supabase)
-- [ ] Portfolio frontend (React + Vite + Tailwind)
-- [ ] Deployment (Railway + Vercel)
+- [x] Knowledge base documents
+- [x] RAG pipeline (FastAPI + OpenAI + Supabase)
+- [x] Portfolio frontend (React + Vite + Tailwind)
+- [x] Deployment (Fly.io + Vercel)
 
 ---
 

@@ -1,119 +1,142 @@
-# Frontend — Portfolio + Eight
 
-The React frontend for Octavio Hernandez's portfolio site. It serves as both a personal portfolio (projects, experience, about) and the interface for **Eight** — a RAG-powered AI assistant that answers questions about Octavio's background and work directly in the browser.
 
-Deployed to Vercel. Talks to the FastAPI backend on Railway.
+# 💼 Octavio Hernandez | Portfolio
 
----
+Personal portfolio site showcasing my projects, background, and a way to get in touch.
 
-## Stack
+![Live Site](https://img.shields.io/badge/Live%20Site-octavio--hernandez.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-| Tool | Purpose |
-|------|---------|
-| React 19 + TypeScript | UI framework |
-| Vite 8 | Dev server + build |
-| Tailwind CSS | Styling |
-| Framer Motion | Animations |
-| Zustand | Chat state management |
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+
 
 ---
 
-## Getting started
+## 👀 Overview
+
+This is the frontend for my portfolio. It covers my projects, experience, and a contact form, plus a chatbot widget that talks to a separate [RAG backend](../backend).
+
+## 🛠️ Tech Stack
+
+| Category | Technology |
+|---|---|
+| **Frontend** | React, Vite, TypeScript, Tailwind CSS |
+| **Contact API** | Vercel serverless function |
+| **Email** | Resend |
+| **Rate Limiting** | Upstash Redis |
+| **Hosting** | Vercel |
+
+## ✨ Features
+
+- 📄 **Project pages** built from markdown files with frontmatter
+- 📬 **Contact form** backed by a serverless route
+- 🚦 **Rate limiting** on the contact API to keep spam down
+- 🤖 **Chat widget** that talks to the backend through a small fetch client
+- 📱 **Responsive layout** styled with Tailwind
+
+## 🚀 Getting Started
+
+### 📋 Prerequisites
+
+- Node.js
+- A [Resend](https://resend.com) account and API key
+- An [Upstash](https://upstash.com) Redis database
+
+### 📦 Install
 
 ```bash
-# From the frontend/ directory
+git clone https://github.com/OctavioH03/My-Portfolio
+cd My-Portfolio/frontend
 npm install
+```
+
+### 🔐 Environment Variables
+
+Create a `.env` file in the project root:
+
+```bash
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+```
+
+> [!WARNING]
+> Never commit `.env`. Add the same variables in your hosting provider's dashboard for production.
+
+### ▶️ Run Locally
+
+```bash
 npm run dev
 ```
 
-Requires the backend to be running locally (or pointing to Railway) for the chat feature. Set the API base URL in `.env`:
+> [!NOTE]  
+> If the serverless route only runs through host's CLI (in this case: `vercel dev`), use that instead so `/api/contact` works locally.
 
-```env
-VITE_API_URL=http://localhost:8000
+### 🏗️ Build
+
+```bash
+npm run build
+npm run preview
 ```
 
----
+## 📬 Contact Form
 
-## Project structure
+The form posts to a serverless route at `/api/contact`.
 
-Feature Sliced Design (FSD) — layers flow strictly top to bottom (app → pages → widgets → features → entities → shared). Lower layers must not import from higher ones.
+1. 🚦 The request is checked against an Upstash rate limit (5 per hour, keyed by IP).
+2. ✅ The payload is validated.
+3. 📧 If everything passes, the message is sent through Resend to my inbox.
+4. ⛔ Requests over the limit get a `429` response.
 
-```
-src/
-├── main.tsx                        Entry point
-│
-├── app/                            App layer — initialization only
-│   ├── App.tsx                     Root component (mounts providers + home page)
-│   ├── providers.tsx               Global context providers
-│   └── styles/
-│       ├── index.css               Global reset + CSS design tokens
-│       ├── fonts.css               Font imports
-│       └── color_palette.md        Design token reference (gold/navy palette)
-│
-├── pages/
-│   └── home/
-│       └── index.tsx               Portfolio page — assembles all section widgets
-│
-├── widgets/                        Independent, self-contained page sections
-│   ├── nav/navbar.tsx              Fixed navigation bar with scroll behavior
-│   ├── hero/index.tsx              Name, title, CTA, background animation
-│   ├── about/index.tsx             Bio and background story
-│   ├── projects/index.tsx          Project cards (AiRise, GitHub Insights, OS...)
-│   ├── experience/index.tsx        Work and teaching experience
-│   ├── contact/index.tsx           Email, GitHub, LinkedIn links
-│   └── chat/index.tsx              Eight chat panel — wraps features/chat
-│
-├── features/
-│   └── chat/                       The only user interaction with stateful logic
-│       ├── api/sendMessage.ts      POST /api/v1/chat/ with ChatRequest
-│       ├── model/useChatStore.ts   Message history + loading state (Zustand)
-│       └── ui/
-│           ├── ChatInput.tsx       Text input + submit
-│           ├── ChatBubble.tsx      Single user or assistant message bubble
-│           └── SourceCard.tsx      Retrieved source citation below answers
-│
-├── entities/                       Shared domain types + base display components
-│   ├── message/
-│   │   ├── types.ts                ChatMessage, ChatRequest, ChatResponse
-│   │   └── index.tsx               Base message display component
-│   └── source/
-│       ├── types.ts                RetrievalChunk, ChunkMetadata
-│       └── index.tsx               Base source citation component
-│
-└── shared/                         No business logic — reusable across everything
-    ├── ui/
-    │   ├── Button.tsx              Primary / secondary / ghost button
-    │   ├── Card.tsx                Surface card with warm or navy variant
-    │   ├── Tag.tsx                 Tech stack / skill pill
-    │   └── Spinner.tsx             Loading indicator
-    ├── api/client.ts               Base fetch wrapper (API base URL from env)
-    ├── config/env.ts               Typed import.meta.env wrappers
-    └── lib/utils.ts                cn() helper and general utilities
+## 📁 Project Structure
+
+```text
+.
+├── api/                         Serverless functions (contact)
+└── src/
+    ├── main.tsx                 Entry point
+    ├── app/                     App layer, initialization only
+    │   ├── App.tsx              Root component (providers + home page)
+    │   ├── providers.tsx        Global context providers
+    │   └── styles/
+    │       └── index.css        Global reset + CSS design tokens
+    ├── pages/
+    │   └── home/
+    │       └── HomePage.tsx     Assembles all section widgets
+    ├── widgets/                 Independent, self-contained page sections
+    │   ├── nav/                 Fixed nav bar with scroll behavior
+    │   ├── hero/                Name, title, CTA, background animation
+    │   ├── projects/            Project cards (AiRise, GitHub Insights, OS...)
+    │   ├── experience/          Work and teaching experience
+    │   ├── contact/             Email, GitHub, LinkedIn links
+    │   └── chat/                Chatbot widget, talks to the backend
+    │       ├── components/
+    │       ├── hooks/
+    │       ├── Chat.tsx
+    │       └── types.ts
+    └── shared/                  No business logic, reusable everywhere
+        ├── ui/                  Small UI components used across features
+        └── api/chatClient.ts    Base fetch wrapper
 ```
 
----
+Every widget follows the same internal layout as `chat/` (`components/`, `hooks/`, main component, `types.ts`).
 
-## Design system
+## ☁️ Deployment
 
-Dark gold and navy palette. All colors are defined as CSS variables in `app/styles/index.css` and documented with usage notes in `app/styles/color_palette.md`.
+Deployed on Vercel. Pushes to `main` trigger a new deploy. Environment variables are set in the project settings.
 
-Key tokens:
+## 🧊 3D Version (Work in Progress)
 
-| Token | Value | Used for |
-|-------|-------|---------|
-| `--background` | `#120D08` | Page base |
-| `--surface-navy` | `#0F1C2E` | Project cards, nav on scroll |
-| `--text-primary` | `#EDE0C8` | Headings, names |
-| `--accent` | `#C4956A` | Gold — logo, CTA borders, labels |
-| `--accent-navy` | `#8BA8C4` | Tech tags, active nav, secondary CTAs |
+There is also a 3D version of the portfolio that lives in `[branch / folder]`. It is still very much a work in progress and is not deployed. Expect it to be rough and incomplete.
 
----
+## 👨‍💻 Author
 
-## Scripts
+**Octavio Hernandez**
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start Vite dev server |
-| `npm run build` | Type-check + production build |
-| `npm run preview` | Preview production build locally |
-| `npm run lint` | Run ESLint |
+[🌐 Portfolio](https://octavio-hernandez.vercel.app) · [💻 GitHub](https://github.com/OctavioH03)

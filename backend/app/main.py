@@ -17,7 +17,7 @@ add_scalar_reference(app)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],    # TODO: Change to the Frontend Domain
+    allow_origins=["https://octavio-hernandez.vercel.app"],     # Change for Local testing
     allow_credentials=False,    # Change to True if need cookies or auth credentials
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
