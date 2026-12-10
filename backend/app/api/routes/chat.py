@@ -1,7 +1,7 @@
 from typing import AsyncIterator
 from fastapi import APIRouter, HTTPException, Depends, status
 from fastapi.responses import StreamingResponse
-from app.models.chat_models import ChatRequest, ChatResponse, ChatStreamEvent
+from app.models.chat_models import ChatRequest, ChatResponse
 from app.services.chat_service import ChatService
 
 router = APIRouter()

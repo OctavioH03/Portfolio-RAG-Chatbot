@@ -105,8 +105,7 @@ class RetrievalService:
 
         completion = self.rewriter.chat.completions.parse(
             model=Settings().REWRITE_MODEL,
-            temperature=0,
-            max_tokens=150,
+            max_completion_tokens=150,
             timeout=5.0,
             messages=[
                 {"role": "system", "content": self._rewrite_prompt},
