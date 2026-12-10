@@ -111,7 +111,7 @@ export function ChatPanel({ isOpen, onClose, chat }: ChatWindowProps) {
             role="dialog"
             aria-label="Chat"
             aria-hidden={!isOpen}
-            className={`fixed right-0 top-0 z-50 flex h-screen sm:h- w-full sm:w-1/2 md:w-4/9 flex-col border-l border-accent-secondary/30 bg-background text-text-primary shadow-xl transition-[transform,visibility] duration-300 ease-out motion-reduce:transition-none lg:w-1/3 lg:min-w-96 ${position}`}
+            className={`fixed right-0 top-0 z-50 flex h-dvh w-full sm:w-2/3 md:w-4/9 flex-col border-l border-accent-secondary/30 bg-background text-text-primary shadow-xl transition-[transform,visibility] duration-300 ease-out motion-reduce:transition-none lg:w-1/3 lg:min-w-96 ${position}`}
         >
             <ChatHeader onClose={onClose} />
 
